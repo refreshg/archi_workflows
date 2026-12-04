@@ -13,6 +13,8 @@
 // 1.6.0: GROUP_ITEMS — ჯგუფ salemanager-ს (17): „წლიური რეპორტი“ (/MontlyReport/summery/) და „Brokers Sale Report“ (/marketplace/app/34/).
 // 1.5.0: ROLE_ITEMS — „რეესტრული გადაფორმებები“ (/custom/report/reestrDashboard/) როლებისთვის Customer Service (16) და Accounting (18).
 // 1.4.1: ქოლცენტრს (ჯგუფი 69 + CAL_USERS) დაემატა მარიამ ლაფანაშვილის (5585) კალენდარი.
+// 1.6.1 (2026-11-24): ONLY_MENU ნინო ყაჭეიშვილს (5635) — „ჩემი კლიენტების ბაზა“ (/crm/deal/sales-base/).
+// 1.7.0 (2026-12-04): USER_ITEMS — „CX Dashboard“ (/local/reports/cx/index.php#activity) პერსონალურ ასისტენტებს (CX_ASSISTANTS).
 
 namespace Archi\LeftMenu;
 
@@ -33,8 +35,13 @@ class Handler
     // გამყიდველების კალენდრები: მარიამ ყულეჯიშვილი (5544), მარიამ მიქელაძე (5601), სალომე მალასიძე (5532)
     const CAL_USERS = array(5544, 5601, 5532);
 
+    // პერსონალური ასისტენტები — „მომხმარებელთან ურთიერთობის სამსახური“ (დეპარტამენტი 101), 2026-12-04
+    const CX_ASSISTANTS = array(4457, 4509, 4510, 4670, 5062, 5249, 5532, 5533, 5534, 5536, 5537, 5539, 5581, 5591, 5621, 5641, 5642);
+
     // [მენიუს ელემენტის ID, ბმული, სათაური, იუზერების ID-ები]
     const USER_ITEMS = array(
+        array('archi_cx_dashboard', '/local/reports/cx/index.php#activity', 'CX Dashboard', self::CX_ASSISTANTS),
+
         // სანდრო გელაშვილი (4341), Soner Sevim (4707) — MEP
         array('archi_pub_site_32', '/pub/site/32/', 'ვაკანსიის დაინიცირება', array(4341, 4707)),
 
@@ -87,6 +94,7 @@ class Handler
                 array('archi_only_brokers', '/marketplace/app/34/', 'Brokers Sale Report'),
                 array('archi_only_price_change', '/custom/prodPriceChange/', 'ფასების ცვლილება'),
                 array('archi_only_sale_report', 'https://archi-sale-rep2.vercel.app/', 'გაყიდვების რეპორტი - დეტალურად'),
+                array('archi_only_sales_base', '/crm/deal/sales-base/', 'ჩემი კლიენტების ბაზა'),
             ),
         ),
     );
