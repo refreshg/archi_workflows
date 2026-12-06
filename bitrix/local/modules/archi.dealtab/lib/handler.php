@@ -83,6 +83,12 @@ class Handler
             if ($tabs['show']) {
                 $move = json_encode(array('ids' => array_values($tabs['show']), 'after' => self::AFTER_TAB), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
                 Asset::getInstance()->addString('<script>window.ARCHI_DEALTAB_MOVE=' . $move . ';' . self::moveJs() . '</script>');
+                // ჩარჩო სტანდარტულად 600px-ია — ვზრდით თითქმის ეკრანის სიმაღლემდე (1.2.0)
+                $tall = '';
+                foreach ($tabs['show'] as $id) {
+                    $tall .= '[data-tab-id="' . $id . '"] iframe{height:calc(100vh - 60px)!important;min-height:600px!important}';
+                }
+                Asset::getInstance()->addString('<style>' . $tall . '</style>');
             }
             if (!$hide) {
                 return;
