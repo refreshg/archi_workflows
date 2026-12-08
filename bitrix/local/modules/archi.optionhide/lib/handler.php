@@ -21,6 +21,12 @@ class Handler
         ),
     );
 
+    // 1.1.0 (2026-12-08): ყველა ფაიფლაინში, დილების ყველა გვერდზე (ბარათი, კანბანი, სია — მათ შორის
+    // ეტაპის შეცვლის ფანჯარა): [ველის კოდი => დასამალი ვარიანტების (enum) ID-ები]
+    const GLOBAL_RULES = array(
+        'UF_CRM_1598210865687' => array(2077),              // „უარი/არ აინტერესებს“ — ვარიანტი „-“
+    );
+
     public static function onProlog()
     {
         try {
@@ -33,27 +39,35 @@ class Handler
             }
             $request = \Bitrix\Main\Context::getCurrent()->getRequest();
             $page = (string)$request->getRequestedPage();
-            if (!preg_match('#^/crm/deal/details/(\d+)/#', $page, $m)) {
+            if (strpos($page, '/crm/deal/') !== 0) {
                 return;
             }
-            $dealId = (int)$m[1];
-            if ($dealId > 0) {
-                if (!\Bitrix\Main\Loader::includeModule('crm')) {
-                    return;
+            // დილების ყველა გვერდი (ბარათი, კანბანი, სია): საერთო წესები; ბარათზე ემატება ფაიფლაინის წესები
+            $rules = self::GLOBAL_RULES;
+            if (preg_match('#^/crm/deal/details/(\d+)/#', $page, $m)) {
+                $dealId = (int)$m[1];
+                $category = null;
+                if ($dealId > 0) {
+                    if (\Bitrix\Main\Loader::includeModule('crm')) {
+                        $deal = \CCrmDeal::GetListEx(array(), array('ID' => $dealId, 'CHECK_PERMISSIONS' => 'N'), false, false, array('ID', 'CATEGORY_ID'))->Fetch();
+                        if ($deal) {
+                            $category = (int)$deal['CATEGORY_ID'];
+                        }
+                    }
+                } else {
+                    // ახალი დილის ფორმა: /crm/deal/details/0/?category_id=35
+                    $category = (int)$request->getQuery('category_id');
                 }
-                $deal = \CCrmDeal::GetListEx(array(), array('ID' => $dealId, 'CHECK_PERMISSIONS' => 'N'), false, false, array('ID', 'CATEGORY_ID'))->Fetch();
-                if (!$deal) {
-                    return;
+                if ($category !== null && isset(self::RULES[$category])) {
+                    foreach (self::RULES[$category] as $field => $ids) {
+                        $rules[$field] = array_merge(isset($rules[$field]) ? $rules[$field] : array(), $ids);
+                    }
                 }
-                $category = (int)$deal['CATEGORY_ID'];
-            } else {
-                // ახალი დილის ფორმა: /crm/deal/details/0/?category_id=35
-                $category = (int)$request->getQuery('category_id');
             }
-            if (!isset(self::RULES[$category])) {
+            if (!$rules) {
                 return;
             }
-            Asset::getInstance()->addString('<script>' . self::script(self::RULES[$category]) . '</script>');
+            Asset::getInstance()->addString('<script>' . self::script($rules) . '</script>');
         } catch (\Throwable $e) {
             error_log('[archi.optionhide] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
         }
@@ -75,6 +89,9 @@ class Handler
     function hideIn(dialog) {
         try {
             if (!dialog || !dialog.getItems) { return; }
+            // 1.1.1: მხოლოდ დილის ფორმაში (ბარათი / სავალდებულო ველების ფანჯარა). ფილტრში და სხვაგან ვარიანტი ჩანს.
+            var node = dialog.getTargetNode ? dialog.getTargetNode() : null;
+            if (!node || !node.closest || node.closest('[class*="main-ui-filter"]') || !node.closest('[class*="ui-entity-editor"]')) { return; }
             dialog.getItems().forEach(function (item) {
                 var entity = String(item.getEntityId() || '').toLowerCase().replace(/\[\]$/, '');
                 var ids = RULES[entity];
