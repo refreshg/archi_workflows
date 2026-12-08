@@ -15,6 +15,8 @@
 // 1.4.1: ქოლცენტრს (ჯგუფი 69 + CAL_USERS) დაემატა მარიამ ლაფანაშვილის (5585) კალენდარი.
 // 1.6.1 (2026-11-24): ONLY_MENU ნინო ყაჭეიშვილს (5635) — „ჩემი კლიენტების ბაზა“ (/crm/deal/sales-base/).
 // 1.7.0 (2026-12-04): USER_ITEMS — „CX Dashboard“ (/local/reports/cx/index.php#activity) პერსონალურ ასისტენტებს (CX_ASSISTANTS).
+// 1.7.1 (2026-12-07): ONLY_MENU ნინო ყაჭეიშვილს (5635) — „Digital Marketing Report“ (https://digital-marketing-report-82kt.vercel.app/).
+// 1.8.0 (2026-12-08): GROUP_ITEMS — „გაყიდვების ანალიტიკა“ (https://archisales.up.railway.app/#ov) ჯგუფ salemanager-ს (17).
 
 namespace Archi\LeftMenu;
 
@@ -78,6 +80,7 @@ class Handler
         // ჯგუფი „salemanager“ (17)
         array('archi_grp_year_report', '/MontlyReport/summery/', 'წლიური რეპორტი', array(17)),
         array('archi_grp_brokers', '/marketplace/app/34/', 'Brokers Sale Report', array(17)),
+        array('archi_grp_sales_analytics', 'https://archisales.up.railway.app/#ov', 'გაყიდვების ანალიტიკა', array(17)),
     );
 
     // იუზერი => მარცხენა მენიუში მხოლოდ ეს ჩანს: 'keep' — Bitrix-ის სტანდარტული პუნქტები (ელემენტის id),
@@ -95,6 +98,7 @@ class Handler
                 array('archi_only_price_change', '/custom/prodPriceChange/', 'ფასების ცვლილება'),
                 array('archi_only_sale_report', 'https://archi-sale-rep2.vercel.app/', 'გაყიდვების რეპორტი - დეტალურად'),
                 array('archi_only_sales_base', '/crm/deal/sales-base/', 'ჩემი კლიენტების ბაზა'),
+                array('archi_only_digital_marketing', 'https://digital-marketing-report-82kt.vercel.app/', 'Digital Marketing Report'),
             ),
         ),
     );
