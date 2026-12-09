@@ -17,6 +17,7 @@
 // 1.7.0 (2026-12-04): USER_ITEMS — „CX Dashboard“ (/local/reports/cx/index.php#activity) პერსონალურ ასისტენტებს (CX_ASSISTANTS).
 // 1.7.1 (2026-12-07): ONLY_MENU ნინო ყაჭეიშვილს (5635) — „Digital Marketing Report“ (https://digital-marketing-report-82kt.vercel.app/).
 // 1.8.0 (2026-12-08): GROUP_ITEMS — „გაყიდვების ანალიტიკა“ (https://archisales.up.railway.app/#ov) ჯგუფ salemanager-ს (17).
+// 1.9.0 (2026-12-09): იგივე ბმული გადაერქვა „ჩემი დეშბორდი“ და დაემატა: ცაგო თელია (5), ანასტასია უჩანეიშვილი (4337), ქეთი ღოღობერიძე (5562), ნინო ყაჭეიშვილი (5635, ONLY_MENU).
 
 namespace Archi\LeftMenu;
 
@@ -42,6 +43,9 @@ class Handler
 
     // [მენიუს ელემენტის ID, ბმული, სათაური, იუზერების ID-ები]
     const USER_ITEMS = array(
+        // ცაგო თელია (5), ანასტასია უჩანეიშვილი (4337), ქეთი ღოღობერიძე (5562) — 2026-12-09
+        array('archi_usr_sales_analytics', 'https://archisales.up.railway.app/#ov', 'ჩემი დეშბორდი', array(5, 4337, 5562)),
+
         array('archi_cx_dashboard', '/local/reports/cx/index.php#activity', 'CX Dashboard', self::CX_ASSISTANTS),
 
         // სანდრო გელაშვილი (4341), Soner Sevim (4707) — MEP
@@ -80,7 +84,7 @@ class Handler
         // ჯგუფი „salemanager“ (17)
         array('archi_grp_year_report', '/MontlyReport/summery/', 'წლიური რეპორტი', array(17)),
         array('archi_grp_brokers', '/marketplace/app/34/', 'Brokers Sale Report', array(17)),
-        array('archi_grp_sales_analytics', 'https://archisales.up.railway.app/#ov', 'გაყიდვების ანალიტიკა', array(17)),
+        array('archi_grp_sales_analytics', 'https://archisales.up.railway.app/#ov', 'ჩემი დეშბორდი', array(17)),
     );
 
     // იუზერი => მარცხენა მენიუში მხოლოდ ეს ჩანს: 'keep' — Bitrix-ის სტანდარტული პუნქტები (ელემენტის id),
@@ -99,6 +103,7 @@ class Handler
                 array('archi_only_sale_report', 'https://archi-sale-rep2.vercel.app/', 'გაყიდვების რეპორტი - დეტალურად'),
                 array('archi_only_sales_base', '/crm/deal/sales-base/', 'ჩემი კლიენტების ბაზა'),
                 array('archi_only_digital_marketing', 'https://digital-marketing-report-82kt.vercel.app/', 'Digital Marketing Report'),
+                array('archi_only_sales_analytics', 'https://archisales.up.railway.app/#ov', 'ჩემი დეშბორდი'),
             ),
         ),
     );
