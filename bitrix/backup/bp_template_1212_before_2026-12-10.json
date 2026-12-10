@@ -1,0 +1,106 @@
+[
+    {
+        "Type": "SequentialWorkflowActivity",
+        "Name": "Template",
+        "Activated": "Y",
+        "Properties": {
+            "Title": "Bizproc Automation template"
+        },
+        "Children": [
+            {
+                "Type": "SetFieldActivity",
+                "Name": "A21513_83315_24600_34131",
+                "Activated": "Y",
+                "Properties": {
+                    "FieldValue": {
+                        "ASSIGNED_BY_ID": "{=User:ID}"
+                    },
+                    "ModifiedBy": [],
+                    "MergeMultipleFields": "N",
+                    "Title": "Modify element",
+                    "EditorComment": ""
+                },
+                "Children": []
+            },
+            {
+                "Type": "DelayActivity",
+                "Name": "A1212_19112026_00001_00001",
+                "Activated": "Y",
+                "Properties": {
+                    "Title": "Pause 8 days",
+                    "TimeoutDuration": "8",
+                    "TimeoutDurationType": "d",
+                    "TimeoutTime": "",
+                    "TimeoutTimeIsLocal": "N",
+                    "WriteToLog": "Y",
+                    "EditorComment": ""
+                },
+                "Children": []
+            },
+            {
+                "Type": "IfElseActivity",
+                "Name": "A1212_19112026_00002_00001",
+                "Activated": "Y",
+                "Properties": {
+                    "Title": "Condition"
+                },
+                "Children": [
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A1212_19112026_00003_00001",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "ისევ Contacting-ზეა",
+                            "fieldcondition": [
+                                [
+                                    "STAGE_ID",
+                                    "=",
+                                    "C40:UC_UZUO0O",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "LogActivity",
+                                "Name": "A1212_19112026_00004_00001",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "Title": "Log entry",
+                                    "Text": "[1212] 8 დღე Contacting-ზე -> No response",
+                                    "SetVariable": "0",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "CrmChangeStatusActivity",
+                                "Name": "A1212_19112026_00005_00001",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "Title": "Change stage -> No response",
+                                    "TargetStatus": "C40:14",
+                                    "ModifiedBy": [],
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A1212_19112026_00006_00001",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "სხვა ეტაპზეა",
+                            "truecondition": "1",
+                            "EditorComment": ""
+                        },
+                        "Children": []
+                    }
+                ]
+            }
+        ]
+    }
+]
