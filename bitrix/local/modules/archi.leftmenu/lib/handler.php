@@ -18,6 +18,9 @@
 // 1.7.1 (2026-12-07): ONLY_MENU ნინო ყაჭეიშვილს (5635) — „Digital Marketing Report“ (https://digital-marketing-report-82kt.vercel.app/).
 // 1.8.0 (2026-12-08): GROUP_ITEMS — „გაყიდვების ანალიტიკა“ (https://archisales.up.railway.app/#ov) ჯგუფ salemanager-ს (17).
 // 1.9.0 (2026-12-09): იგივე ბმული გადაერქვა „ჩემი დეშბორდი“ და დაემატა: ცაგო თელია (5), ანასტასია უჩანეიშვილი (4337), ქეთი ღოღობერიძე (5562), ნინო ყაჭეიშვილი (5635, ONLY_MENU).
+// 1.10.0 (2026-12-10): GROUP_ITEMS — „არქელებზე ზრუნვის მენეჯერები“ (/custom/report/careManagers/) ჯგუფებს salemanager (17) და Administrators (1).
+// 1.10.1 (2026-12-10): იგივე ბმული პერსონალურ ასისტენტებსაც (CX_ASSISTANTS).
+// 1.11.0 (2026-12-10): „International Sales Liveboard“ (/intliveboard/) — შიო ხეცურიანი, გიგი მახარაძე, ცაგო თელია, ქეთი ღოღობერიძე, ანასტასია უჩანეიშვილი, ნინო ყაჭეიშვილი (ONLY_MENU).
 
 namespace Archi\LeftMenu;
 
@@ -45,8 +48,11 @@ class Handler
     const USER_ITEMS = array(
         // ცაგო თელია (5), ანასტასია უჩანეიშვილი (4337), ქეთი ღოღობერიძე (5562) — 2026-12-09
         array('archi_usr_sales_analytics', 'https://archisales.up.railway.app/#ov', 'ჩემი დეშბორდი', array(5, 4337, 5562)),
+        // შიო ხეცურიანი (4139), გიგი მახარაძე (5599), ცაგო თელია (5), ქეთი ღოღობერიძე (5562), ანასტასია უჩანეიშვილი (4337) — 2026-12-10
+        array('archi_usr_intliveboard', '/intliveboard/', 'International Sales Liveboard', array(4139, 5599, 5, 5562, 4337)),
 
         array('archi_cx_dashboard', '/local/reports/cx/index.php#activity', 'CX Dashboard', self::CX_ASSISTANTS),
+        array('archi_usr_care_managers', '/custom/report/careManagers/', 'არქელებზე ზრუნვის მენეჯერები', self::CX_ASSISTANTS),
 
         // სანდრო გელაშვილი (4341), Soner Sevim (4707) — MEP
         array('archi_pub_site_32', '/pub/site/32/', 'ვაკანსიის დაინიცირება', array(4341, 4707)),
@@ -85,6 +91,8 @@ class Handler
         array('archi_grp_year_report', '/MontlyReport/summery/', 'წლიური რეპორტი', array(17)),
         array('archi_grp_brokers', '/marketplace/app/34/', 'Brokers Sale Report', array(17)),
         array('archi_grp_sales_analytics', 'https://archisales.up.railway.app/#ov', 'ჩემი დეშბორდი', array(17)),
+        // „salemanager“ (17) და „Administrators“ (1) — 2026-12-10
+        array('archi_grp_care_managers', '/custom/report/careManagers/', 'არქელებზე ზრუნვის მენეჯერები', array(17, 1)),
     );
 
     // იუზერი => მარცხენა მენიუში მხოლოდ ეს ჩანს: 'keep' — Bitrix-ის სტანდარტული პუნქტები (ელემენტის id),
@@ -104,6 +112,7 @@ class Handler
                 array('archi_only_sales_base', '/crm/deal/sales-base/', 'ჩემი კლიენტების ბაზა'),
                 array('archi_only_digital_marketing', 'https://digital-marketing-report-82kt.vercel.app/', 'Digital Marketing Report'),
                 array('archi_only_sales_analytics', 'https://archisales.up.railway.app/#ov', 'ჩემი დეშბორდი'),
+                array('archi_only_intliveboard', '/intliveboard/', 'International Sales Liveboard'),
             ),
         ),
     );
