@@ -7,6 +7,9 @@
 //   1) ბარათიდან ახალი თიქეთი ტიპის გარეშე ვერ შეიქმნება არც სხვა ეტაპზე (მაგ. პირდაპირ „ახალი ბილეთი“);
 //   2) უკვე შევსებული ტიპის შეცვლისას (გადაკვალიფიცირება) სავალდებულოა მიზეზი იმავე შენახვაში;
 //      ცვლილება იწერება დილის ტაიმლაინში (ვინ, რიდან რაზე, მიზეზი), მიზეზის ველი შემდეგ სუფთავდება.
+//   3) (v1.1.0, 2026-12-14) ტიპი „ინციდენტი“ → სავალდებულოა „ინციდენტის სიმძიმე“ (კრიტიკული / სტანდარტული);
+//   4) (v1.1.0) „ესკალაცია“ ველის არჩევისას/შეცვლისას „ესკალაციის თარიღი“ ავტომატურად ივსება, გასუფთავებისას სუფთავდება
+//      (ეს ერთი წესი მოქმედებს ნებისმიერი წყაროდან შენახვაზე).
 // წესები მოქმედებს მხოლოდ ბარათის ფორმიდან შენახვაზე (crm.deal.details/ajax.php) — REST, იმპორტი,
 // ბიზნეს-პროცესები და აგენტები არ იბლოკება. შეცდომისას არაფერს ბლოკავს (fail open), წერს error_log-ში.
 // სხვა ფაიფლაინებს და სხვის კოდს არ ვეხებით. Uninstall აბრუნებს ყველაფერს (ველები რჩება).
@@ -18,6 +21,11 @@ class Handler
     const CATEGORY_ID = 9;
     const F_TYPE = 'UF_CRM_TK_REQ_TYPE';
     const F_WHY = 'UF_CRM_TK_TYPE_WHY';
+    const F_SEV = 'UF_CRM_TK_INC_SEV';
+    const F_ESCAL = 'UF_CRM_TK_ESCAL';
+    const F_ESCAL_DT = 'UF_CRM_TK_ESCAL_DT';
+    const TYPE_INCIDENT = 12745;         // „ინციდენტი“
+    const MSG_SEV = 'ტიპი „ინციდენტი“: აირჩიეთ „ინციდენტის სიმძიმე“ — კრიტიკული ან სტანდარტული.';
 
     private static $pending = array();   // dealId => [old, new, reason]
 
@@ -43,6 +51,11 @@ class Handler
         return $names;
     }
 
+    private static function now()
+    {
+        return \ConvertTimeStamp(time() + \CTimeZone::GetOffset(), 'FULL');
+    }
+
     private static function fail(&$fields, $message)
     {
         global $APPLICATION;
@@ -56,11 +69,20 @@ class Handler
     public static function onBeforeAdd(&$fields)
     {
         try {
-            if (!self::fromCard() || (int)($fields['CATEGORY_ID'] ?? -1) !== self::CATEGORY_ID) {
+            if ((int)($fields['CATEGORY_ID'] ?? -1) !== self::CATEGORY_ID) {
+                return true;
+            }
+            if ((int)($fields[self::F_ESCAL] ?? 0) > 0 && empty($fields[self::F_ESCAL_DT])) {
+                $fields[self::F_ESCAL_DT] = self::now();
+            }
+            if (!self::fromCard()) {
                 return true;
             }
             if ((int)($fields[self::F_TYPE] ?? 0) <= 0) {
                 return self::fail($fields, 'აირჩიეთ „მომართვის ტიპი“ — თიქეთის გაფორმებისას სავალდებულოა.');
+            }
+            if ((int)$fields[self::F_TYPE] === self::TYPE_INCIDENT && (int)($fields[self::F_SEV] ?? 0) <= 0) {
+                return self::fail($fields, self::MSG_SEV);
             }
         } catch (\Throwable $e) {
             error_log('[archi.tickettype] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
@@ -72,12 +94,37 @@ class Handler
     {
         try {
             $id = (int)($fields['ID'] ?? 0);
-            if ($id <= 0 || !array_key_exists(self::F_TYPE, $fields) || !self::fromCard()) {
+            $hasType = array_key_exists(self::F_TYPE, $fields);
+            $hasSev = array_key_exists(self::F_SEV, $fields);
+            $hasEscal = array_key_exists(self::F_ESCAL, $fields);
+            if ($id <= 0 || (!$hasType && !$hasSev && !$hasEscal)) {
                 return true;
             }
             $deal = \CCrmDeal::GetListEx(array(), array('ID' => $id, 'CHECK_PERMISSIONS' => 'N'), false, false,
-                array('ID', 'CATEGORY_ID', self::F_TYPE))->Fetch();
+                array('ID', 'CATEGORY_ID', self::F_TYPE, self::F_SEV, self::F_ESCAL))->Fetch();
             if (!$deal || (int)$deal['CATEGORY_ID'] !== self::CATEGORY_ID) {
+                return true;
+            }
+            // ესკალაციის თარიღი — ნებისმიერი წყაროდან
+            if ($hasEscal) {
+                $oldEscal = (int)$deal[self::F_ESCAL];
+                $newEscal = (int)$fields[self::F_ESCAL];
+                if ($newEscal > 0 && $newEscal !== $oldEscal) {
+                    $fields[self::F_ESCAL_DT] = self::now();
+                } elseif ($newEscal <= 0 && $oldEscal > 0) {
+                    $fields[self::F_ESCAL_DT] = '';
+                }
+            }
+            if (!self::fromCard() || (!$hasType && !$hasSev)) {
+                return true;
+            }
+            // ინციდენტი → სიმძიმე სავალდებულოა
+            $effType = $hasType ? (int)$fields[self::F_TYPE] : (int)$deal[self::F_TYPE];
+            $effSev = $hasSev ? (int)$fields[self::F_SEV] : (int)$deal[self::F_SEV];
+            if ($effType === self::TYPE_INCIDENT && $effSev <= 0) {
+                return self::fail($fields, self::MSG_SEV);
+            }
+            if (!$hasType) {
                 return true;
             }
             $old = (int)$deal[self::F_TYPE];
