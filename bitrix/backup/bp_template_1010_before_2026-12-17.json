@@ -1,0 +1,1427 @@
+[
+    {
+        "Type": "SequentialWorkflowActivity",
+        "Name": "Template",
+        "Activated": "Y",
+        "Properties": {
+            "Title": "Sequential BP Activity",
+            "Permission": []
+        },
+        "Children": [
+            {
+                "Type": "IfElseActivity",
+                "Name": "A3903_47937_88698_95517",
+                "Activated": "Y",
+                "Properties": {
+                    "Title": "Condition"
+                },
+                "Children": [
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A77499_65101_36788_15381",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Sales Leads (not (პირობების შეთანხმება)",
+                            "EditorComment": "",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "0",
+                                    "0"
+                                ],
+                                [
+                                    "STAGE_ID",
+                                    "!=",
+                                    "20",
+                                    "0"
+                                ]
+                            ]
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A3220_5114_48020_54801",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "877",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "სტანდატურილი ფასის წაშლა - კალკულატორისთვის",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A22561_48527_63417_95082",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "354",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Approve_yes_no",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A10336_43342_1882_71719",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "295",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[SALES] - ობზერვერი",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A32531_93256_64839_41684",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "873",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Priority Auto",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A99078_31440_62494_41416",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "525",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Tsago Create Sale + Bugalteria",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A37498_67692_92100_29580",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "820",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "call center audio 820",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A88011_76755_23333_39962",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "190",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[SALES] დამუშავება 190",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A98078_14856_80198_96853",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "311",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "contract date 311",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A31233_59194_50749_44479",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "314",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "salenote_carielivelebi 314",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A794_66030_69958_94892",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "273",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "ჯავშანის სტატუსი",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A62728_94549_41994_74866",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "227",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "product statuses on stages 227",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A63149_24060_46121_48959",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "966",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "add hotDeal on sales deal 966",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A48547_73932_29854_44570",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "282",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[SALES] - ხელშეკრულება",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "IfElseActivity",
+                                "Name": "A6949_90778_49869_72210",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "Title": "Condition"
+                                },
+                                "Children": [
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A94568_47107_97623_23134",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": []
+                                    },
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A81211_36638_60390_84788",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": []
+                                    }
+                                ]
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A29035_37771_63682_73513",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "184",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Deal_name_phone",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A86915_81241_4873_74960",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "457",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "create / Update service deal from sales",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "IfElseActivity",
+                                "Name": "A52159_8904_41724_64886",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "Title": "Condition"
+                                },
+                                "Children": [
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A9558_25442_28465_26697",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": []
+                                    },
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A24916_78119_99834_76683",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": []
+                                    },
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A89779_56542_6947_22053",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": [
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A10919_90971_2578_9122",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "406",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "Source_raport",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A51322_23842_55657_75650",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "272",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[გადანაწილება] - შეტყობინება პრიორიტეტულ ლიდზე",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A95380_31574_46879_62601",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "736",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Archibroker.ge - success/junk 736",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "IfElseActivity",
+                                "Name": "A79055_90026_68149_91968",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "Title": "უმნიშვნელო პროცესები, გაეშვას პაუზის მერე რომ პორტალი არ დაიტვირთოს",
+                                    "EditorComment": ""
+                                },
+                                "Children": [
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A67842_51469_14454_79323",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": [
+                                            {
+                                                "Type": "DelayActivity",
+                                                "Name": "A83556_11403_97926_89773",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "TimeoutDuration": "1",
+                                                    "TimeoutDurationType": "m",
+                                                    "WriteToLog": "N",
+                                                    "Title": "Pause Execution",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A24396_35541_36531_39324",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "255",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "raport (sales) 255",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A13224_96842_30463_72677",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "260",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "ALL Raport Stages 260",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A2349_60174_60852_55937",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "318",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "junk_num_report 318",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A91851_32938_21048_68746",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "285",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "Raport (won lost) number",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A77871_55669_92268_31037",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "312",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "raport_bina_parking 312",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A66154_47818_22172_48348",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "259",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "Meeting Raport",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            },
+                                            {
+                                                "Type": "StartWorkflowActivity",
+                                                "Name": "A87471_78281_36599_45865",
+                                                "Activated": "Y",
+                                                "Properties": {
+                                                    "DocumentId": "{=Document:ID}",
+                                                    "TemplateId": "377",
+                                                    "UseSubscription": "N",
+                                                    "TemplateParameters": [],
+                                                    "Title": "წლის გეგმა 377",
+                                                    "EditorComment": ""
+                                                },
+                                                "Children": []
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "Type": "IfElseBranchActivity",
+                                        "Name": "A78659_89997_28237_33501",
+                                        "Activated": "Y",
+                                        "Properties": {
+                                            "Title": "Complex Condition Branch"
+                                        },
+                                        "Children": []
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A94307_86197_89352_90652",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Tickets",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "9",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A98970_10952_67044_9199",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "258",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "tickets_sms",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A83211_95341_95074_18030",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "526",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Ticket (Problematic Client)",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A59945_42192_6662_24631",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "373",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[TICKETS] - ობზერვერების დამატება",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A57918_81115_88805_97315",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "1313",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "მეილი ახლად დამატებულ თანაპასუხისმგებელს 1313",
+                                    "EditorComment": ""
+                                }
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A97398_72022_59592_94834",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "374",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[TICKETS] - NAME",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A36764_885_7376_98832",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "209",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Tickets - deadline",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A51697_18194_60388_74298",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "371",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Ticket Closed",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A23173_63038_28604_71362",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "912",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "სტატუსის ცლილება Ticket ფაიფალაინში სტეიჯების მიხედვით",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A80470_71349_52017_9945",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Reception",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "7",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A38479_42989_17447_71278",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "263",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "რეცეფც.შეხვედრების დათვლა",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A71389_49150_36055_27098",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "412",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "tanapas_recep",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A20961_86114_62630_69352",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "413",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "shevida_rec",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A79599_97209_89485_74321",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "181",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "შევიდა",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A40348_32122_4506_38907",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "DocFlow",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "29",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A14488_57616_77721_85214",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "793",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "ECM",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A91020_86151_82207_57211",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "964",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "add docflow to info",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A65206_54575_90983_28707",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "საჯარო რეესტრის გადარიცხვები",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "34",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A26195_31105_59055_20278",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "800",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "რეესტრის გადარიცხვები",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A32907_77833_46822_96330",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Service Leads",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "1",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A54196_52448_75407_99202",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "546",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "მესაკუთრეების ველების შემოწმება",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A54627_37386_30679_15302",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "317",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "service lead prod update",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A5462_84004_38406_89786",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "281",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "[SERVICES] - გეგმარება",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A66790_23169_33760_95712",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "801",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "send template text SMS",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A15986_87225_42561_44727",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "181",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "შევიდა",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A13577_38204_13755_57526",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Call / FB Tickets",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "26",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A74706_53866_51855_41432",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "820",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "call center audio",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A59037_24773_38663_89361",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "209",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Tickets - deadline",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A4831_52570_53009_45093",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Rent Leads",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "4",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A58992_32080_87734_35943",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "820",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "call center audio",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A54151_94946_74003_43185",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Stationary Request",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "8",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A117_32978_97156_37856",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "692",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Request Inventory",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A60793_68323_61246_14958",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Pre Test Upload",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "16",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A68556_5306_98276_49227",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "457",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "create / Update service deal from sales",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A75841_60130_27071_81662",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Loyality",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "27",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A18385_81622_31323_75206",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "772",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "loyalty junk deal",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A570_74387_9564_26538",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "ფორმა 2",
+                            "EditorComment": "",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "30",
+                                    "0"
+                                ]
+                            ]
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A24810_52256_57657_25298",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "1195",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "ფორმა NEW",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A4946_93067_91320_25565",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Technical Ticketing",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "23",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A46365_99128_49717_25932",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "548",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Tech ticketing stage permission",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A17680_14766_32390_69267",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Hot Leads",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "35",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A51435_47801_56574_57438",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "880",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "hot lead operator",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A82050_64865_34523_42644",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Billing Debitors",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "44",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A97447_83884_34360_9766",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "945",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "debit pipeline პასუხისმგებელმა გააკეთა update",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A16654_26471_65931_77848",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "ვაკანსიის მოთხოვნები",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "31",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A60867_45712_4937_11124",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "715",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "upload CV",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A13325_13842_83587_42188",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Complex Condition Branch",
+                            "fieldcondition": [
+                                [
+                                    "CATEGORY_ID",
+                                    "=",
+                                    "40",
+                                    "0"
+                                ]
+                            ],
+                            "EditorComment": ""
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A36950_42377_87264_69747",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "1205",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "product status interneshenal - 1205",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A34764_59118_48607_26332",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "311",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "contract date 311",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A20261209_4571010_1",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "457",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "create / Update service deal from sales",
+                                    "EditorComment": "2026-12-09: C40 როგორც Sales"
+                                },
+                                "Children": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "Type": "StartWorkflowActivity",
+                "Name": "A57104_68566_6211_62187",
+                "Activated": "Y",
+                "Properties": {
+                    "DocumentId": "{=Document:ID}",
+                    "TemplateId": "950",
+                    "UseSubscription": "N",
+                    "TemplateParameters": [],
+                    "Title": "contacts country by phone 950",
+                    "EditorComment": ""
+                },
+                "Children": []
+            },
+            {
+                "Type": "StartWorkflowActivity",
+                "Name": "A25132_50035_67960_84497",
+                "Activated": "Y",
+                "Properties": {
+                    "DocumentId": "{=Document:ID}",
+                    "TemplateId": "379",
+                    "UseSubscription": "N",
+                    "TemplateParameters": [],
+                    "Title": "გაყიდვის პირობა რეპორტი",
+                    "EditorComment": ""
+                },
+                "Children": []
+            },
+            {
+                "Type": "IfElseActivity",
+                "Name": "A96965_50731_78368_17559",
+                "Activated": "Y",
+                "Properties": {
+                    "Title": "Condition"
+                },
+                "Children": [
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A57008_10442_44337_71500",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Complex Condition Branch"
+                        },
+                        "Children": []
+                    },
+                    {
+                        "Type": "IfElseBranchActivity",
+                        "Name": "A92626_84775_12743_23412",
+                        "Activated": "Y",
+                        "Properties": {
+                            "Title": "Complex Condition Branch"
+                        },
+                        "Children": [
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A3799_47452_95003_16412",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "403",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Problem_category",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A63467_32750_22762_92371",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "331",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "გაყიდვის დასტური",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A60143_47621_80929_7677",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "185",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "klientis dayofa",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A93373_55562_38851_15092",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "470",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "mesakutre_back",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A76660_27574_47292_28021",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "255",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "raport (sales)",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            },
+                            {
+                                "Type": "StartWorkflowActivity",
+                                "Name": "A67855_7921_29609_7589",
+                                "Activated": "Y",
+                                "Properties": {
+                                    "DocumentId": "{=Document:ID}",
+                                    "TemplateId": "488",
+                                    "UseSubscription": "N",
+                                    "TemplateParameters": [],
+                                    "Title": "Number_Mask",
+                                    "EditorComment": ""
+                                },
+                                "Children": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
