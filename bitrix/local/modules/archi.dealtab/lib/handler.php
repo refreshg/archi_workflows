@@ -17,6 +17,12 @@ class Handler
     // აპლიკაციის ID (b_rest_app) => ფაიფლაინები, სადაც მისი ჩანართი ჩანს
     const APP_CATEGORIES = array(
         39 => array(0), // „ხელშეკრულებები“ (legal) — მხოლოდ Sales
+        40 => array(0), // „Archi Sales (test)“ — მხოლოდ Sales (1.3.0)
+    );
+
+    // სატესტო აპლიკაცია => მხოლოდ ეს დილები. ტესტის დასრულების შემდეგ ჩანაწერი აქედან წაიშლება და ჩანართი მთელ ფაიფლაინზე გაიხსნება.
+    const APP_DEALS = array(
+        40 => array(1536905),
     );
 
     const PLACEMENT = 'CRM_DEAL_DETAIL_TAB';
@@ -55,7 +61,8 @@ class Handler
         $hide = array();
         $show = array();
         foreach ($byApp as $appId => $tabs) {
-            if ($category === null || !in_array($category, self::APP_CATEGORIES[$appId], true)) {
+            $dealAllowed = !isset(self::APP_DEALS[$appId]) || in_array($dealId, self::APP_DEALS[$appId], true);
+            if ($category === null || !$dealAllowed || !in_array($category, self::APP_CATEGORIES[$appId], true)) {
                 $hide = array_merge($hide, $tabs);
             } else {
                 $show = array_merge($show, $tabs);
