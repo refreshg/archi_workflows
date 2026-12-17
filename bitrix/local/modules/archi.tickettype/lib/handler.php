@@ -5,8 +5,8 @@
 // „მომართვის ტიპი“ შექმნის ეტაპზე („შემოსული მოთხოვნა“) სავალდებულოა Bitrix-ის სტანდარტული პარამეტრით.
 // ეს მოდული ამატებს იმას, რაც სტანდარტულად არ არის:
 //   1) ბარათიდან ახალი თიქეთი ტიპის გარეშე ვერ შეიქმნება არც სხვა ეტაპზე (მაგ. პირდაპირ „ახალი ბილეთი“);
-//   2) უკვე შევსებული ტიპის შეცვლისას (გადაკვალიფიცირება) სავალდებულოა მიზეზი იმავე შენახვაში;
-//      ცვლილება იწერება დილის ტაიმლაინში (ვინ, რიდან რაზე, მიზეზი), მიზეზის ველი შემდეგ სუფთავდება.
+//   2) უკვე შევსებული ტიპის შეცვლა (გადაკვალიფიცირება) იწერება დილის ტაიმლაინში (ვინ, რიდან რაზე).
+//      მიზეზი აღარ არის სავალდებულო (1.2.0, 2026-12-17: ველი ბარათიდან მოიხსნა); თუ შევსებულია, ისიც ჩაიწერება.
 //   3) (v1.1.0, 2026-12-14) ტიპი „ინციდენტი“ → სავალდებულოა „ინციდენტის სიმძიმე“ (კრიტიკული / სტანდარტული);
 //   4) (v1.1.0) „ესკალაცია“ ველის არჩევისას/შეცვლისას „ესკალაციის თარიღი“ ავტომატურად ივსება, გასუფთავებისას სუფთავდება
 //      (ეს ერთი წესი მოქმედებს ნებისმიერი წყაროდან შენახვაზე).
@@ -130,12 +130,9 @@ class Handler
             $old = (int)$deal[self::F_TYPE];
             $new = (int)$fields[self::F_TYPE];
             if ($old <= 0 || $old === $new) {
-                return true;    // first fill or no change: no reason needed
+                return true;    // first fill or no change: nothing to log
             }
             $reason = trim((string)($fields[self::F_WHY] ?? ''));
-            if ($reason === '') {
-                return self::fail($fields, '„მომართვის ტიპის“ შეცვლისას შეავსეთ ველი „მომართვის ტიპის შეცვლის მიზეზი“ და შეინახეთ ერთად.');
-            }
             self::$pending[$id] = array($old, $new, $reason);
         } catch (\Throwable $e) {
             error_log('[archi.tickettype] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
@@ -157,7 +154,7 @@ class Handler
             $userId = is_object($USER) ? (int)$USER->GetID() : 0;
             $names = self::typeNames();
             $text = "მომართვის ტიპი შეიცვალა: " . ($names[$old] ?? $old) . " → " . ($new > 0 ? ($names[$new] ?? $new) : '(ცარიელი)')
-                . "\nმიზეზი: " . $reason;
+                . ($reason !== '' ? "\nმიზეზი: " . $reason : '');
 
             $cid = \Bitrix\Crm\Timeline\CommentEntry::create(array(
                 'TEXT' => $text,
@@ -171,7 +168,9 @@ class Handler
                 ));
             }
             // the reason is kept in the timeline; clear the field so the next change needs a new one
-            $USER_FIELD_MANAGER->Update('CRM_DEAL', $id, array(self::F_WHY => ''));
+            if ($reason !== '') {
+                $USER_FIELD_MANAGER->Update('CRM_DEAL', $id, array(self::F_WHY => ''));
+            }
         } catch (\Throwable $e) {
             error_log('[archi.tickettype] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
         }
