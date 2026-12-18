@@ -1,6 +1,6 @@
 <?php
 // ინსტალაცია: Marketplace → Installed solutions → "ARCHI: თიქეთის მომართვის ტიპი" → Install.
-// არეგისტრირებს მოდულს და სამ handler-ს (crm: OnBeforeCrmDealAdd, OnBeforeCrmDealUpdate, OnAfterCrmDealUpdate).
+// არეგისტრირებს მოდულს და ოთხ handler-ს (crm: OnBeforeCrmDealAdd, OnBeforeCrmDealUpdate, OnAfterCrmDealUpdate; main: OnProlog — წითელი ფიფქი).
 // Uninstall ზუსტად ამავეს შლის; ველები და მათი მნიშვნელობები რჩება.
 
 use Bitrix\Main\EventManager;
@@ -36,11 +36,13 @@ class archi_tickettype extends CModule
         foreach (self::EVENTS as $e) {
             EventManager::getInstance()->registerEventHandlerCompatible('crm', $e[0], $this->MODULE_ID, 'Archi\TicketType\Handler', $e[1]);
         }
+        EventManager::getInstance()->registerEventHandler('main', 'OnProlog', $this->MODULE_ID, 'Archi\\TicketType\\Handler', 'onProlog');
         return true;
     }
 
     public function DoUninstall()
     {
+        EventManager::getInstance()->unRegisterEventHandler('main', 'OnProlog', $this->MODULE_ID, 'Archi\\TicketType\\Handler', 'onProlog');
         foreach (self::EVENTS as $e) {
             EventManager::getInstance()->unRegisterEventHandler('crm', $e[0], $this->MODULE_ID, 'Archi\TicketType\Handler', $e[1]);
         }

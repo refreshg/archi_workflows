@@ -10,6 +10,8 @@
 //   3) (v1.1.0, 2026-12-14) ტიპი „ინციდენტი“ → სავალდებულოა „ინციდენტის სიმძიმე“ (კრიტიკული / სტანდარტული);
 //   4) (v1.1.0) „ესკალაცია“ ველის არჩევისას/შეცვლისას „ესკალაციის თარიღი“ ავტომატურად ივსება, გასუფთავებისას სუფთავდება
 //      (ეს ერთი წესი მოქმედებს ნებისმიერი წყაროდან შენახვაზე).
+//   5) (v1.3.0, 2026-12-18) Tickets-ის დილის ბარათზე „მომართვის ტიპის“ სათაურთან ჩანს წითელი ფიფქი (*) — რომ ჩანდეს, სავალდებულოა
+//      (main:OnProlog, მხოლოდ /crm/deal/details/ID/ გვერდზე და მხოლოდ ფაიფლაინ 9-ში; მხოლოდ CSS).
 // წესები მოქმედებს მხოლოდ ბარათის ფორმიდან შენახვაზე (crm.deal.details/ajax.php) — REST, იმპორტი,
 // ბიზნეს-პროცესები და აგენტები არ იბლოკება. შეცდომისას არაფერს ბლოკავს (fail open), წერს error_log-ში.
 // სხვა ფაიფლაინებს და სხვის კოდს არ ვეხებით. Uninstall აბრუნებს ყველაფერს (ველები რჩება).
@@ -171,6 +173,38 @@ class Handler
             if ($reason !== '') {
                 $USER_FIELD_MANAGER->Update('CRM_DEAL', $id, array(self::F_WHY => ''));
             }
+        } catch (\Throwable $e) {
+            error_log('[archi.tickettype] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+        }
+    }
+    // წითელი ფიფქი „მომართვის ტიპის“ სათაურთან — მხოლოდ Tickets-ის (9) დილის ბარათზე. მხოლოდ CSS, სხვას არაფერს ეხება.
+    public static function onProlog()
+    {
+        try {
+            if (defined('ADMIN_SECTION') && ADMIN_SECTION === true) {
+                return;
+            }
+            global $USER;
+            if (!is_object($USER) || !$USER->IsAuthorized()) {
+                return;
+            }
+            $request = \Bitrix\Main\Context::getCurrent()->getRequest();
+            if (!preg_match('#^/crm/deal/details/(\d+)/#', (string)$request->getRequestedPage(), $m)) {
+                return;
+            }
+            $dealId = (int)$m[1];
+            if ($dealId > 0) {
+                if (!\Bitrix\Main\Loader::includeModule('crm')) {
+                    return;
+                }
+                $category = (int)\CCrmDeal::GetCategoryID($dealId);
+            } else {
+                $category = (string)$request->get('category_id') === '' ? -1 : (int)$request->get('category_id');
+            }
+            if ($category !== self::CATEGORY_ID) {
+                return;
+            }
+            \Bitrix\Main\Page\Asset::getInstance()->addString('<style>[data-cid="' . self::F_TYPE . '"] .ui-entity-editor-block-title-text::after{content:" *";color:#ff0000;font-weight:bold;font-size:17px;line-height:1}</style>');
         } catch (\Throwable $e) {
             error_log('[archi.tickettype] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
         }
